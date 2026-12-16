@@ -1006,6 +1006,47 @@ input,select,textarea{background:rgba(255,255,255,.72)!important;border-color:rg
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./assets/coachingos-icon.svg">
 <link rel="apple-touch-icon" href="./assets/coachingos-icon.svg">
+
+<style id="coachingos-mocha-sidebar">
+/* Glassy Dashboard — warm mocha sidebar */
+.sidebar{
+ inset:12px auto 12px 12px;width:255px;padding:21px 14px 14px;
+ border:1px solid rgba(255,255,255,.12);border-radius:22px;
+ background:rgba(36,20,14,.9)!important;
+ -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+ box-shadow:0 18px 48px rgba(50,24,13,.22),inset 0 1px 0 rgba(255,255,255,.06);
+ display:flex;flex-direction:column;
+}
+.sidebar .brand{padding:3px 8px 20px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);gap:12px;}
+.sidebar .brand .logo{width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:linear-gradient(135deg,#fb8757,#e45c35 55%,#b83d2b)!important;color:#fff;font-size:15px;letter-spacing:.3px;box-shadow:0 7px 20px rgba(232,92,52,.3);}
+.sidebar .brand b{display:block;color:#fff!important;font-size:17px;font-weight:850;letter-spacing:.15px;}
+.sidebar .brand small{display:block;margin-top:3px;color:rgba(255,226,211,.58)!important;font-size:9px;font-weight:800;letter-spacing:1.35px;}
+.sidebar .nav{flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.18) transparent;padding:0 1px 10px;}
+.sidebar .nav-label{padding:14px 11px 7px;color:rgba(255,210,188,.46)!important;font-size:9px;letter-spacing:1.55px;font-weight:850;}
+.sidebar .nav button{position:relative;width:100%;min-height:42px;margin:3px 0;padding:10px 11px;border:1px solid transparent;border-radius:13px;gap:11px;color:rgba(255,245,239,.72)!important;font-size:12px;font-weight:650;transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;}
+.sidebar .nav button .ico{width:20px;color:rgba(255,218,199,.74);font-size:15px;}
+.sidebar .nav button:hover{background:rgba(255,255,255,.075)!important;border-color:rgba(255,255,255,.07);color:#fff!important;transform:translateX(3px);}
+.sidebar .nav button.active{background:linear-gradient(105deg,rgba(232,92,52,.92),rgba(196,68,38,.82))!important;border-color:rgba(255,205,182,.25)!important;color:#fff!important;box-shadow:0 7px 19px rgba(207,75,42,.25),inset 0 1px 0 rgba(255,255,255,.16)!important;}
+.sidebar .nav button.active .ico{color:#fff;}
+.sidebar .nav button[data-page="settings"]::after{content:"";width:7px;height:7px;border-radius:50%;margin-left:auto;background:#ff6d62;box-shadow:0 0 7px 2px rgba(255,91,82,.55);}
+.sidebar .nav .side-badge{margin-left:auto;min-width:21px;height:20px;padding:0 6px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,#fa695c,#d83e3c);color:#fff;font-size:10px;font-weight:850;box-shadow:0 3px 10px rgba(220,57,53,.25);}
+.sidebar .side-foot.user-workspace-card{margin:12px 2px 0;padding:12px 11px;min-height:65px;display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.075)!important;color:#fff!important;transition:transform .22s ease,background .22s ease,border-color .22s ease;}
+.sidebar .side-foot.user-workspace-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.105)!important;border-color:rgba(255,255,255,.19);}
+.workspace-avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f28a5d,#c94a32);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:900;box-shadow:0 4px 13px rgba(222,91,53,.22);}
+.workspace-meta{min-width:0;display:flex;flex-direction:column;gap:2px;}
+.workspace-meta b{font-size:12px;color:#fff;letter-spacing:.1px;}
+.workspace-meta small{font-size:10px;color:rgba(255,232,219,.62);white-space:nowrap;}
+.workspace-meta i{font-style:normal;color:#f08a68;padding:0 2px;}
+.workspace-status{width:7px;height:7px;margin-left:auto;flex:0 0 7px;border-radius:50%;background:#42d69a;box-shadow:0 0 8px rgba(66,214,154,.55);}
+.main{margin-left:279px;}
+@media(max-width:720px){
+ .sidebar{inset:10px auto 10px 10px;width:min(270px,calc(100vw - 48px));border-radius:22px;transform:translateX(calc(-100% - 24px));}
+ .sidebar.open{transform:translateX(0);}
+ .main{margin-left:0;}
+}
+@media(prefers-reduced-motion:reduce){.sidebar .nav button,.sidebar .side-foot.user-workspace-card{transition:none!important;}}
+</style>
+
 </head>
 <body>
 
@@ -1026,10 +1067,14 @@ input,select,textarea{background:rgba(255,255,255,.72)!important;border-color:rg
 
 <section id="appView" class="app hidden">
  <aside class="sidebar" id="sidebar">
-  <div class="brand"><div class="logo">C</div><div><b>CoachingOS</b><small>INSTITUTE MANAGEMENT</small></div></div>
+  <div class="brand"><div class="logo">CX</div><div><b>Code XR</b><small>STUDIO WORKSPACE</small></div></div>
   <nav class="nav" id="nav">
    <div class="nav-label">OVERVIEW</div>
    <button class="active" data-page="dashboard" onclick="go('dashboard')"><span class="ico">▦</span><span data-en="Dashboard" data-bn="ড্যাশবোর্ড">Dashboard</span></button>
+    <div class="nav-label">WORKSPACE</div>
+    <button data-page="reports" onclick="go('reports')"><span class="ico">▥</span><span>Analytics</span></button>
+    <button data-page="attendance" onclick="go('attendance')"><span class="ico">◷</span><span>Activity</span></button>
+    <button type="button" data-notifications onclick="openNotificationCenter()"><span class="ico">♧</span><span>Notifications</span><span class="side-badge">4</span></button>
    <div class="nav-label">ACADEMIC</div>
    <button data-page="students" onclick="go('students')"><span class="ico">♙</span><span data-en="Students" data-bn="শিক্ষার্থী">Students</span></button>
    <button data-page="teachers" onclick="go('teachers')"><span class="ico">♟</span><span data-en="Teachers & Staff" data-bn="শিক্ষক ও স্টাফ">Teachers & Staff</span></button>
@@ -1049,7 +1094,7 @@ input,select,textarea{background:rgba(255,255,255,.72)!important;border-color:rg
    <button data-page="users" onclick="go('users')"><span class="ico">♧</span><span data-en="Admin & Staff" data-bn="অ্যাডমিন ও স্টাফ">Admin & Staff</span></button>
    <button data-page="settings" onclick="go('settings')"><span class="ico">⚙</span><span data-en="Settings & Backup" data-bn="সেটিংস ও ব্যাকআপ">Settings & Backup</span></button>
   </nav>
-  <div class="side-foot">CoachingOS Cloud Edition<br>Secure data access is enforced by Supabase RLS.</div>
+  <div class="side-foot user-workspace-card"><div class="workspace-avatar">CX</div><div class="workspace-meta"><b>Code XR</b><small>Admin <i>•</i> Active</small></div><span class="workspace-status"></span></div>
  </aside>
  <main class="main">
   <header class="topbar">
