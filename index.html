@@ -958,6 +958,46 @@ tbody tr:hover{background:rgba(249,115,22,.045)!important}
 }
 @media(prefers-reduced-motion:reduce){.nav button,.stat,.panel,.form-card,.quick button{transition:none!important}}
 
+/* Warm glassmorphism dashboard refresh */
+:root{--bg:#e9dfd6;--ink:#1c1917;--muted:#57534e;--line:rgba(255,255,255,.65);--card:rgba(255,255,255,.62);--navy:#211a17;--navy2:#34241f;--blue:#f97316;--cyan:#e11d48;--green:#047857;--shadow:0 22px 60px rgba(75,45,30,.13)}
+html,body{min-height:100%;background:#e9dfd6!important;color:#1c1917!important}body{background:linear-gradient(135deg,#eee5de,#e7d9cf 55%,#eee2d8)!important;position:relative}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;width:340px;height:340px;border-radius:50%;filter:blur(90px)}
+body:before{top:-120px;left:-100px;background:rgba(249,115,22,.32)}body:after{right:-130px;top:35%;background:rgba(251,113,133,.26)}
+#appView{position:relative;z-index:1;display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;max-width:1440px;min-height:calc(100vh - 40px);margin:20px auto;padding:12px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.65);border-radius:28px;box-shadow:0 24px 70px rgba(67,43,31,.15);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);animation:fadeSlideUp .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.sidebar{position:sticky;top:12px;inset:auto;width:auto;height:calc(100vh - 64px);max-height:900px;min-height:560px;border-radius:22px;padding:20px 14px;background:rgba(31,25,22,.92)!important;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(31,20,15,.2);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.sidebar .brand{padding:3px 8px 20px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}.sidebar .brand b{color:#fff!important}.sidebar .brand small{color:#c9bdb5!important}
+.sidebar .logo,.login .logo{background:linear-gradient(135deg,#f97316,#e11d48)!important;border:0;box-shadow:0 8px 22px rgba(225,29,72,.28)}
+.nav-label{color:#b6a69d!important}.nav button{color:rgba(255,255,255,.7)!important;border:1px solid transparent;border-radius:14px;padding:11px 12px;transition:transform .22s,background .22s,box-shadow .22s}
+.nav button:hover{transform:translateX(3px);background:rgba(255,255,255,.08)!important;color:#fff!important}.nav button.active{background:linear-gradient(135deg,#f97316,#e11d48)!important;color:#fff!important;box-shadow:0 8px 22px rgba(249,115,22,.25)}
+.side-foot{margin:20px 5px 4px;padding:14px;border-radius:15px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#e7d8cf!important;line-height:1.6}
+.main{margin:0;min-width:0;min-height:calc(100vh - 64px);border-radius:22px;overflow:hidden;background:transparent}
+.topbar{height:auto;min-height:82px;gap:14px;flex-wrap:wrap;padding:16px 22px;background:rgba(255,255,255,.68)!important;border:1px solid rgba(255,255,255,.65);border-radius:18px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:sticky;top:12px;box-shadow:0 8px 28px rgba(70,45,30,.07)}
+.crumb{font-size:19px;color:#1c1917!important}.top-actions{gap:8px;flex-wrap:wrap}.content{padding:22px 10px;max-width:1500px}
+.welcome h1,.content h2,.content h3,.content b{color:#1c1917}.muted,.sub,.label{color:#57534e!important}
+.stat,.panel,.form-card,.visual-mini,.visual-hero{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(249,115,22,.12))!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:20px!important;box-shadow:0 12px 32px rgba(74,47,31,.09)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s}
+.stat:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 20px 38px rgba(74,47,31,.16)!important}.stat .num{color:#1c1917!important}.stat .bubble{background:rgba(255,255,255,.8)!important;color:#c2410c!important;border-radius:13px}
+.panel{padding:18px}.panel-head{border-color:rgba(87,83,78,.14)}.btn{transition:transform .2s,box-shadow .2s,background .2s}
+.btn:not(.ghost):not(.secondary){background:linear-gradient(135deg,#f97316,#e11d48)!important;color:#fff!important;border:0!important;box-shadow:0 8px 20px rgba(225,29,72,.2)}
+.btn:not(.ghost):hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(225,29,72,.28)}.btn:active{transform:scale(.97)}
+.btn.secondary,.btn.ghost{background:rgba(255,255,255,.62)!important;color:#44403c!important;border:1px solid rgba(255,255,255,.85)!important}.tag.green,.btn.good{background:rgba(16,185,129,.16)!important;color:#047857!important}
+input,select,textarea{background:rgba(255,255,255,.72)!important;border-color:rgba(120,95,78,.2)!important;color:#1c1917!important}
+#coachingOverview{margin:16px 0;padding:20px;border-radius:20px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.78);box-shadow:0 12px 32px rgba(74,47,31,.08);backdrop-filter:blur(18px)}
+#coachingOverview .overview-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}#coachingOverview h3{margin:0;font-size:16px}
+#coachingOverview .live-pill{font-size:11px;padding:7px 11px;border-radius:99px;background:rgba(16,185,129,.16);color:#047857;font-weight:800}
+#coachingOverview .progress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#coachingOverview .progress-box{padding:14px;border-radius:15px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.8)}
+#coachingOverview .progress-meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#57534e;margin-bottom:11px}
+#coachingOverview .progress-track{height:9px;border-radius:99px;background:rgba(87,83,78,.12);overflow:hidden}
+#coachingOverview .bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#f97316,#e11d48);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.period-switch{display:flex;gap:3px;padding:4px;border-radius:99px;background:rgba(28,25,23,.08)}.period-switch button{border:0;background:transparent;padding:8px 12px;border-radius:99px;color:#57534e;font-size:11px;font-weight:750;cursor:pointer;transition:.2s}
+.period-switch button.active{background:#1c1917;color:#fff}
+#glassNewReport{border:0;border-radius:12px;padding:10px 14px;background:linear-gradient(135deg,#f97316,#e11d48);color:#fff;font-weight:800;box-shadow:0 8px 20px rgba(225,29,72,.22);cursor:pointer;transition:.2s}
+#glassNewReport:hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(225,29,72,.3)}#glassNewReport:active{transform:scale(.97)}
+#overviewAnimation{animation:tabFade .28s ease both}@keyframes tabFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:860px){#appView{grid-template-columns:1fr;margin:10px;padding:8px;border-radius:22px}.sidebar{position:fixed;top:10px;left:10px;bottom:10px;width:min(270px,84vw);height:auto;max-height:none;min-height:0;z-index:30;transform:translateX(calc(-100% - 20px));transition:transform .25s}.sidebar.open{transform:translateX(0)}.main{min-height:calc(100vh - 40px)}.topbar{top:8px;padding:13px}.content{padding:16px 5px}.grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
+@media(max-width:520px){.topbar{align-items:flex-start}.top-actions{width:100%}.content{padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:13px}.stat .num{font-size:22px}}
+@media(prefers-reduced-motion:reduce){#appView,.stat,#coachingOverview .bar-fill,*{animation:none!important;transition:none!important}}
 </style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1014,7 +1054,7 @@ tbody tr:hover{background:rgba(249,115,22,.045)!important}
  <main class="main">
   <header class="topbar">
    <div style="display:flex;align-items:center;gap:10px"><button class="btn ghost mobile-menu" onclick="$('sidebar').classList.toggle('open')">☰</button><div class="crumb" id="pageTitle">Dashboard</div></div>
-   <div class="top-actions"><select id="instituteSelect" class="branch-select" onchange="switchInstitute(this.value)" title="Institute"></select><button class="btn secondary small hidden" id="portalModeToggle" onclick="togglePortalMode()">Student/Parent Portal</button><button class="btn ghost small hidden" id="notificationBell" onclick="openNotificationCenter()" title="Notifications">🔔 <span id="notificationCount" class="notification-count">0</span></button><button class="btn secondary small hidden" id="addInstituteTop" onclick="addInstitute()">＋ নতুন প্রতিষ্ঠান</button><span class="pill" id="connectionState">LOCAL MODE</span><button class="btn ghost small" onclick="toggleLanguage()" id="langBtn">বাংলা</button><div class="avatar" id="avatar">A</div><button class="btn ghost small" onclick="signOut()">Logout</button></div>
+   <div class="top-actions"><div class="period-switch" role="group" aria-label="Overview period"><button type="button" class="active" data-period="week">This Week</button><button type="button" data-period="month">This Month</button></div><button type="button" id="glassNewReport">＋ New Report</button><select id="instituteSelect" class="branch-select" onchange="switchInstitute(this.value)" title="Institute"></select><button class="btn secondary small hidden" id="portalModeToggle" onclick="togglePortalMode()">Student/Parent Portal</button><button class="btn ghost small hidden" id="notificationBell" onclick="openNotificationCenter()" title="Notifications">🔔 <span id="notificationCount" class="notification-count">0</span></button><button class="btn secondary small hidden" id="addInstituteTop" onclick="addInstitute()">＋ নতুন প্রতিষ্ঠান</button><span class="pill" id="connectionState">LOCAL MODE</span><button class="btn ghost small" onclick="toggleLanguage()" id="langBtn">বাংলা</button><div class="avatar" id="avatar">A</div><button class="btn ghost small" onclick="signOut()">Logout</button></div>
   </header>
   <div class="content" id="content"></div>
  </main>
@@ -1831,6 +1871,16 @@ function renderDashboard(){
   <div><h1>${t("ড্যাশবোর্ডের সারাংশ","Dashboard Overview")}</h1><div class="muted">${t("আপনার প্রতিষ্ঠানের সার্বিক চিত্র","Your institute overview")}</div></div>
  </div>
 
+
+ <section id="coachingOverview">
+  <div class="overview-head"><div><h3 id="overviewTitle">Institute Overview</h3><small class="muted">Live metrics calculated from this institute's records</small></div><span class="live-pill">● Live Overview</span></div>
+  <div class="progress-grid" id="overviewAnimation">
+   <div class="progress-box"><div class="progress-meta"><span>Active students</span><b>${students.length?Math.round(active/students.length*100):0}%</b></div><div class="progress-track"><div class="bar-fill" style="width:${students.length?Math.round(active/students.length*100):0}%"></div></div></div>
+   <div class="progress-box"><div class="progress-meta"><span>Fee collection</span><b>${paid+due?Math.round(paid/(paid+due)*100):0}%</b></div><div class="progress-track"><div class="bar-fill" style="width:${paid+due?Math.round(paid/(paid+due)*100):0}%"></div></div></div>
+   <div class="progress-box"><div class="progress-meta"><span>Attendance records</span><b>${(rows.attendance||[]).length}</b></div><div class="progress-track"><div class="bar-fill" style="width:${Math.min(100,(rows.attendance||[]).length)}%"></div></div></div>
+   <div class="progress-box"><div class="progress-meta"><span>Teaching staff</span><b>${(rows.teachers||[]).length}</b></div><div class="progress-track"><div class="bar-fill" style="width:${Math.min(100,(rows.teachers||[]).length*10)}%"></div></div></div>
+  </div>
+ </section>
  <div class="grid">
   ${statCard(t("মোট শিক্ষার্থী","Total Students"),students.length,t("সক্রিয় শিক্ষার্থী","Active students"),"♙")}
   ${statCard(t("সক্রিয় শিক্ষার্থী","Active Students"),active,t("বর্তমানে সক্রিয়","Currently active"),"✓")}
@@ -2638,6 +2688,21 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
       .catch(error => console.warn("CoachingOS offline shell registration failed:", error));
   });
 }
+</script>
+<script>
+(function(){
+ document.querySelectorAll("[data-period]").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll("[data-period]").forEach(x=>x.classList.toggle("active",x===btn));
+  const title=document.getElementById("overviewTitle");if(title)title.textContent="Institute Overview ("+(btn.dataset.period==="week"?"This Week":"This Month")+")";
+  const panel=document.getElementById("overviewAnimation");if(panel){panel.style.animation="none";void panel.offsetWidth;panel.style.animation="tabFade .28s ease both";}
+ }));
+ document.getElementById("glassNewReport")?.addEventListener("click",()=>{
+  const tab=document.querySelector("#nav button.active")?.innerText?.trim()||"Dashboard";
+  const period=document.querySelector("[data-period].active")?.textContent||"This Week";
+  if(typeof toast==="function")toast("New report • "+tab+" • "+period);
+  if(typeof go==="function")go("reports");
+ });
+})();
 </script>
 </body>
 </html>
