@@ -1673,103 +1673,85 @@ function renderDashboard(){
  const paid=sum("fees","paid");
  const due=sum("fees","due");
  const expenses=sum("expenses","amount");
-
- const recent=[...students].slice(0,5);
-
+ const teachers=(rows.teachers||[]).length;
+ const recent=[...students].slice(0,6);
+ const now=new Date();
+ const monthLabels=[];
+ const monthTotals=[];
+ for(let i=5;i>=0;i--){
+  const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+  monthLabels.push(d.toLocaleDateString("bn-BD",{month:"short"}));
+  monthTotals.push({year:d.getFullYear(),month:d.getMonth(),value:0});
+ }
+ (rows.fees||[]).forEach(f=>{
+  const raw=f.date||f.month;
+  if(!raw)return;
+  const d=new Date(raw);
+  if(Number.isNaN(d.getTime()))return;
+  const slot=monthTotals.find(x=>x.year===d.getFullYear()&&x.month===d.getMonth());
+  if(slot)slot.value+=Number(f.paid||0);
+ });
+ const maxRevenue=Math.max(1,...monthTotals.map(x=>x.value));
+ const chart=monthTotals.map((x,i)=>`<div class="os-chart-col"><div class="os-chart-value">${x.value?money(x.value):""}</div><div class="os-chart-track"><div class="os-chart-bar" style="height:${Math.max(3,Math.round(x.value/maxRevenue*100))}%"></div></div><small>${monthLabels[i]}</small></div>`).join("");
+ const instituteName=institutes.find(x=>x.id===activeInstitute)?.name||"CoachingOS";
+ const today=now.toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
  $("content").innerHTML=`
- <section class="visual-hero">
-  <div class="visual-hero-copy">
-   <div class="eyebrow">COACHINGOS • SMART INSTITUTE MANAGEMENT</div>
-   <h2>${t("আপনার কোচিং পরিচালনা হোক আরও সহজ","Make institute management simpler")}</h2>
-   <p>${t("শিক্ষার্থী, শিক্ষক, উপস্থিতি ও হিসাব—সব এক জায়গায়।","Students, teachers, attendance and finance in one place.")}</p>
-   <div style="margin-top:13px"><span class="tag">${cloud?"☁ CLOUD CONNECTED":"LOCAL MODE"}</span></div>
-  </div>
-  <div class="visual-hero-art" aria-hidden="true">
-   <svg viewBox="0 0 190 135" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M18 111h154" stroke="#B8FFF3" stroke-width="3" stroke-linecap="round" opacity=".65"/>
-    <rect x="31" y="37" width="91" height="70" rx="9" fill="#E9FFFB"/>
-    <path d="M45 53h62M45 65h42M45 78h54" stroke="#43AFA6" stroke-width="5" stroke-linecap="round"/>
-    <rect x="89" y="16" width="70" height="88" rx="10" fill="#D0F8F0" stroke="#fff" stroke-width="2"/>
-    <rect x="100" y="29" width="48" height="32" rx="5" fill="#70D7C8"/>
-    <path d="M108 52l10-11 8 7 12-13" stroke="#087B83" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="124" cy="77" r="9" fill="#20A99D"/><path d="M108 98c2-11 10-16 16-16s14 5 16 16" fill="#20A99D"/>
-    <path d="M19 27l5 5 10-12" stroke="#C9FFF5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="166" cy="23" r="8" fill="#B8FFF3"/><path d="M166 18v10M161 23h10" stroke="#087B83" stroke-width="2"/>
-   </svg>
-  </div>
- </section>
- <div class="visual-mini-grid">
-  <div class="visual-mini"><span class="visual-mini-icon">🎓</span><div><b>${t("শিক্ষার্থী ব্যবস্থাপনা","Student Management")}</b><small>${t("প্রোফাইল ও একাডেমিক তথ্য","Profiles and academic records")}</small></div></div>
-  <div class="visual-mini"><span class="visual-mini-icon" style="background:#e6edff;color:#5266d9">📅</span><div><b>${t("উপস্থিতি ও রুটিন","Attendance & Routine")}</b><small>${t("দৈনিক ক্লাস পরিচালনা","Daily class operations")}</small></div></div>
-  <div class="visual-mini"><span class="visual-mini-icon" style="background:#fff0db;color:#bd7b25">💳</span><div><b>${t("ফি ও হিসাব","Fees & Finance")}</b><small>${t("আদায় ও বকেয়ার সারাংশ","Collections and dues")}</small></div></div>
- </div>
- <div class="welcome">
-  <div><h1>${t("ড্যাশবোর্ডের সারাংশ","Dashboard Overview")}</h1><div class="muted">${t("আপনার প্রতিষ্ঠানের সার্বিক চিত্র","Your institute overview")}</div></div>
- </div>
-
- <div class="grid">
-  ${statCard(t("মোট শিক্ষার্থী","Total Students"),students.length,t("সক্রিয় শিক্ষার্থী","Active students"),"♙")}
-  ${statCard(t("সক্রিয় শিক্ষার্থী","Active Students"),active,t("বর্তমানে সক্রিয়","Currently active"),"✓")}
-  ${statCard(t("মোট আদায়","Fees Collected"),money(paid),t("বেতন ও পেমেন্ট","Fees and payments"),"৳")}
-  ${statCard(t("মোট বকেয়া","Total Due"),money(due),t("অনাদায়ী ফি","Unpaid fees"),"◷")}
- </div>
-
- ${renderInAppFeeFollowups()}
- ${renderInAppClassReminders()}
-
- <div class="section-row">
-  <div class="panel">
-   <div class="panel-head">
-    <h3>${t("সাম্প্রতিক শিক্ষার্থী","Recent Students")}</h3>
-    <button class="btn secondary small" onclick="go('students')">${t("সব দেখুন","View all")}</button>
-   </div>
-   ${recent.length?`
-    <div class="table-wrap"><table>
-     <thead><tr><th>${t("নাম","Name")}</th><th>${t("মোবাইল","Phone")}</th><th>${t("ব্যাচ","Batch")}</th><th>${t("অবস্থা","Status")}</th></tr></thead>
-     <tbody>${recent.map(x=>`
-      <tr>
-       <td>${esc(x.name)}</td>
-       <td>${esc(x.phone)}</td>
-       <td>${esc(x.batch)}</td>
-       <td><span class="tag green">${esc(x.status||"Active")}</span></td>
-      </tr>`).join("")}
-     </tbody>
-    </table></div>`:`<div class="visual-empty">
- <svg viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <rect x="28" y="14" width="84" height="72" rx="10" fill="#DDF7F1"/>
-  <rect x="39" y="25" width="62" height="50" rx="6" fill="#fff"/>
-  <circle cx="70" cy="42" r="10" fill="#78CFC2"/>
-  <path d="M51 67c2-10 9-15 19-15s17 5 19 15" fill="#78CFC2"/>
-  <path d="M18 30l7 7 13-15M112 25l6-6 6 6M117 75l5 5 9-11" stroke="#22A99A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
- </svg>
- <b>${t("এখনো কোনো শিক্ষার্থী যোগ করা হয়নি","No students added yet")}</b>
- <span>${t("শিক্ষার্থী যোগ করলে তাদের তথ্য এখানে দেখা যাবে।","Add a student to see their information here.")}</span>
- <button class="btn secondary small" onclick="openForm('students')">＋ ${t("শিক্ষার্থী যোগ করুন","Add Student")}</button>
-</div>`}
+ <section class="os-dashboard">
+  <div class="os-heading">
+   <div><div class="os-kicker">COACHINGOS / OVERVIEW</div><h1>${t("ড্যাশবোর্ড","Dashboard")}</h1><p>${esc(instituteName)} · ${today}</p></div>
+   <div class="os-heading-actions"><span class="os-live"><i></i>${cloud?t("ক্লাউড সংযুক্ত","CLOUD CONNECTED"):t("লোকাল মোড","LOCAL MODE")}</span><button class="btn os-report-btn" onclick="go('reports')">↗ ${t("রিপোর্ট দেখুন","View reports")}</button></div>
   </div>
 
-  <div class="panel">
-   <div class="panel-head"><h3>${t("আর্থিক সারাংশ","Financial Summary")}</h3></div>
-   <p class="muted">${t("মোট আদায়","Collected")}</p>
-   <h2 style="color:var(--green)">${money(paid)}</h2>
-   <p class="muted">${t("মোট বকেয়া","Total due")}</p>
-   <h2 style="color:var(--red)">${money(due)}</h2>
-   <p class="muted">${t("মোট খরচ","Total expenses")}</p>
-   <h2>${money(expenses)}</h2>
+  <div class="os-welcome">
+   <div><span class="os-welcome-label">${t("আপনার প্রতিষ্ঠানের এক নজরের চিত্র","YOUR INSTITUTE AT A GLANCE")}</span><h2>${t("আজকের কাজ, এক জায়গায়।","Everything in one place.")}</h2><p>${t("শিক্ষার্থী, শিক্ষক, ফি এবং দৈনন্দিন কার্যক্রমের আপডেট দেখুন।","Track students, teachers, fees and daily operations from one workspace.")}</p></div>
+   <div class="os-welcome-mark" aria-hidden="true"><span>CO</span><i></i><i></i><i></i></div>
   </div>
- </div>
 
- <div class="panel" style="margin-top:15px">
-  <div class="panel-head"><h3>${t("দ্রুত কাজ","Quick Actions")}</h3></div>
-  <div class="quick">
-   <button onclick="openForm('students')"><span>♙</span>${t("শিক্ষার্থী যোগ","Add Student")}</button>
-   <button onclick="openForm('fees')"><span>৳</span>${t("ফি জমা","Add Payment")}</button>
-   <button onclick="openForm('attendance')"><span>✓</span>${t("উপস্থিতি","Attendance")}</button>
-   <button onclick="openForm('exams')"><span>✎</span>${t("পরীক্ষার ফল","Exam Result")}</button>
-   <button onclick="openForm('teachers')"><span>♟</span>${t("শিক্ষক যোগ","Add Teacher")}</button>
-   <button onclick="go('reports')"><span>▥</span>${t("রিপোর্ট","Reports")}</button>
+  <div class="os-stat-grid">
+   <article class="os-stat-card"><div class="os-stat-top"><span>${t("মোট শিক্ষার্থী","Total students")}</span><span class="os-stat-icon">♙</span></div><strong>${students.length.toLocaleString("en-US")}</strong><small>${active} ${t("জন সক্রিয়","active students")}</small><div class="os-stat-foot"><span style="width:${students.length?Math.max(4,active/students.length*100):0}%"></span></div></article>
+   <article class="os-stat-card"><div class="os-stat-top"><span>${t("শিক্ষক","Teachers")}</span><span class="os-stat-icon cyan">♟</span></div><strong>${teachers.toLocaleString("en-US")}</strong><small>${t("নিবন্ধিত শিক্ষক","Registered teachers")}</small><div class="os-stat-foot cyan"><span style="width:${teachers?100:0}%"></span></div></article>
+   <article class="os-stat-card"><div class="os-stat-top"><span>${t("মোট আদায়","Fees collected")}</span><span class="os-stat-icon green">৳</span></div><strong>${money(paid)}</strong><small>${t("সকল পেমেন্টের যোগফল","Total recorded payments")}</small><div class="os-stat-foot green"><span style="width:${paid+due?Math.max(4,paid/(paid+due)*100):0}%"></span></div></article>
+   <article class="os-stat-card"><div class="os-stat-top"><span>${t("মোট বকেয়া","Outstanding dues")}</span><span class="os-stat-icon amber">◷</span></div><strong>${money(due)}</strong><small>${t("এখনো আদায় হয়নি","Awaiting collection")}</small><div class="os-stat-foot amber"><span style="width:${paid+due?Math.max(4,due/(paid+due)*100):0}%"></span></div></article>
   </div>
- </div>`;
+
+  <div class="os-main-grid">
+   <section class="os-surface os-revenue">
+    <div class="os-panel-heading"><div><span class="os-overline">${t("আর্থিক পারফরম্যান্স","FINANCIAL PERFORMANCE")}</span><h3>${t("ফি আদায়ের প্রবণতা","Collection overview")}</h3><p>${t("গত ৬ মাসের সংরক্ষিত পেমেন্ট","Recorded payments over the last 6 months")}</p></div><span class="os-panel-icon">↗</span></div>
+    <div class="os-revenue-total"><strong>${money(paid)}</strong><span>${t("সর্বমোট আদায়","Total collected")}</span></div>
+    <div class="os-chart" role="img" aria-label="${t("গত ছয় মাসের ফি আদায়ের চার্ট","Six month fee collection chart")}">${chart}</div>
+    <div class="os-chart-legend"><span><i></i>${t("আদায়কৃত ফি","Collected fees")}</span><span>${t("মোট খরচ","Expenses")}: <b>${money(expenses)}</b></span></div>
+   </section>
+   <section class="os-surface os-finance">
+    <div class="os-panel-heading"><div><span class="os-overline">${t("ফাইন্যান্স","FINANCE")}</span><h3>${t("হিসাবের সারাংশ","Financial summary")}</h3></div><span class="os-panel-icon">৳</span></div>
+    <div class="os-finance-row"><span><i class="os-dot green"></i>${t("আদায়","Collected")}</span><b>${money(paid)}</b></div>
+    <div class="os-finance-row"><span><i class="os-dot amber"></i>${t("বকেয়া","Due")}</span><b>${money(due)}</b></div>
+    <div class="os-finance-row"><span><i class="os-dot red"></i>${t("খরচ","Expenses")}</span><b>${money(expenses)}</b></div>
+    <div class="os-finance-balance"><small>${t("আদায় থেকে খরচ বাদে","Collected minus expenses")}</small><strong>${money(paid-expenses)}</strong></div>
+    <button class="btn os-outline-btn" onclick="go('reports')">${t("বিস্তারিত হিসাব","Open financial reports")} →</button>
+   </section>
+  </div>
+
+  ${renderInAppFeeFollowups()}
+  ${renderInAppClassReminders()}
+
+  <div class="os-lower-grid">
+   <section class="os-surface os-recent">
+    <div class="os-panel-heading"><div><span class="os-overline">${t("সর্বশেষ তথ্য","LATEST RECORDS")}</span><h3>${t("সাম্প্রতিক শিক্ষার্থী","Recent students")}</h3><p>${t("সর্বশেষ যোগ করা শিক্ষার্থীদের তালিকা","Recently added student records")}</p></div><button class="btn os-outline-btn" onclick="go('students')">${t("সব দেখুন","View all")} →</button></div>
+    ${recent.length?`<div class="os-recent-list">${recent.map((x,i)=>`<div class="os-student-row"><span class="os-student-avatar">${esc((x.name||"?").trim().charAt(0).toUpperCase())}</span><div class="os-student-info"><b>${esc(x.name||"—")}</b><small>${esc(x.batch||t("ব্যাচ নির্ধারিত নয়","No batch assigned"))}</small></div><span class="os-status ${(!x.status||x.status==="Active")?"active":""}">${esc(x.status||"Active")}</span></div>`).join("")}</div>`:`<div class="os-empty"><span>♙</span><b>${t("এখনো শিক্ষার্থী যোগ করা হয়নি","No students yet")}</b><p>${t("শুরু করতে প্রথম শিক্ষার্থী যোগ করুন।","Add your first student to get started.")}</p><button class="btn" onclick="openForm('students')">＋ ${t("শিক্ষার্থী যোগ করুন","Add student")}</button></div>`}
+   </section>
+   <section class="os-surface os-actions">
+    <div class="os-panel-heading"><div><span class="os-overline">${t("দ্রুত অ্যাক্সেস","QUICK ACCESS")}</span><h3>${t("দ্রুত কাজ","Quick actions")}</h3><p>${t("প্রয়োজনীয় কাজ সরাসরি শুরু করুন","Jump straight into common tasks")}</p></div></div>
+    <div class="os-action-grid">
+     <button onclick="openForm('students')"><span>＋</span><b>${t("শিক্ষার্থী যোগ","Add student")}</b><small>${t("নতুন ভর্তি","New admission")}</small></button>
+     <button onclick="openForm('fees')"><span>৳</span><b>${t("ফি জমা","Record payment")}</b><small>${t("পেমেন্ট এন্ট্রি","Fee collection")}</small></button>
+     <button onclick="openForm('attendance')"><span>✓</span><b>${t("উপস্থিতি","Attendance")}</b><small>${t("দৈনিক হাজিরা","Daily register")}</small></button>
+     <button onclick="openForm('exams')"><span>▤</span><b>${t("পরীক্ষার ফল","Exam results")}</b><small>${t("ফলাফল সংরক্ষণ","Save results")}</small></button>
+     <button onclick="openForm('teachers')"><span>♟</span><b>${t("শিক্ষক যোগ","Add teacher")}</b><small>${t("টিম ব্যবস্থাপনা","Team management")}</small></button>
+     <button onclick="go('reports')"><span>▥</span><b>${t("রিপোর্ট","Reports")}</b><small>${t("বিশ্লেষণ ও এক্সপোর্ট","Analytics & export")}</small></button>
+    </div>
+   </section>
+  </div>
+ </section>`;
 }
 
 
@@ -2247,6 +2229,102 @@ body{font-family:Arial,sans-serif;padding:32px;color:#172033}
 .total{font-size:20px;font-weight:bold}
 .foot{margin-top:30px;color:#667085;font-size:12px;text-align:center}
 @media print{button{display:none}}
+
+/* ===== CoachingOS Dashboard V63-inspired redesign ===== */
+.os-dashboard{--os-bg:#080d18;--os-panel:#111a29;--os-panel2:#172233;--os-line:#263448;--os-text:#f2f5fb;--os-muted:#9aa9bd;color:var(--os-text);padding:4px 0 34px}
+.os-dashboard .os-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 20px}
+.os-dashboard .os-kicker,.os-dashboard .os-overline{font-size:9px;letter-spacing:1.65px;font-weight:900;color:#76d8d0}
+.os-dashboard .os-heading h1{font-size:25px;letter-spacing:-.6px;margin:4px 0;color:#f6f8fc}
+.os-dashboard .os-heading p{margin:0;color:var(--os-muted);font-size:11px}
+.os-heading-actions{display:flex;align-items:center;gap:10px}
+.os-live{display:inline-flex;align-items:center;gap:7px;border:1px solid #244a4e;background:#102b30;color:#83e2d7;padding:8px 11px;border-radius:30px;font-size:9px;font-weight:850;letter-spacing:.5px}
+.os-live i{width:6px;height:6px;background:#38d6a6;border-radius:50%;box-shadow:0 0 10px #38d6a6}
+.os-dashboard .os-report-btn{background:#e8eee9;color:#18242d;box-shadow:none;border-radius:9px}
+.os-welcome{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;min-height:150px;padding:24px 28px;margin-bottom:16px;border:1px solid #34404a;border-radius:17px;background:radial-gradient(ellipse at 82% 20%,rgba(48,173,159,.2),transparent 38%),linear-gradient(115deg,#1c2937,#26333c 62%,#34433e)}
+.os-welcome-label{font-size:9px;letter-spacing:1.3px;color:#9eddd3;font-weight:850}
+.os-welcome h2{font-size:22px;letter-spacing:-.5px;margin:8px 0 5px;color:#fff}
+.os-welcome p{font-size:11px;color:#c0cbd0;margin:0;max-width:470px}
+.os-welcome-mark{width:116px;height:92px;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #ffffff25;border-radius:20px;background:linear-gradient(145deg,#ffffff17,#ffffff05);transform:rotate(-5deg)}
+.os-welcome-mark span{font-size:31px;font-weight:950;letter-spacing:-3px;color:#b5e8df}
+.os-welcome-mark i{position:absolute;width:7px;height:7px;border-radius:50%;background:#76d8d0}
+.os-welcome-mark i:nth-child(2){top:13px;right:16px}.os-welcome-mark i:nth-child(3){bottom:14px;left:17px}.os-welcome-mark i:nth-child(4){top:20px;left:18px}
+.os-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.os-stat-card{min-width:0;position:relative;padding:16px 17px 14px;border-radius:15px;border:1px solid #2b394a;background:linear-gradient(145deg,#192536,#111b29);box-shadow:0 9px 25px #0002}
+.os-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#a9b6c7;font-size:10px;font-weight:750}
+.os-stat-icon{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#26334b;color:#9eb1ff;font-size:15px}
+.os-stat-icon.cyan{background:#173a40;color:#70dcd4}.os-stat-icon.green{background:#173b34;color:#6cdbac}.os-stat-icon.amber{background:#443622;color:#ffd18a}
+.os-stat-card>strong{display:block;margin:10px 0 2px;color:#f8fafc;font-size:25px;line-height:1.2;letter-spacing:-.7px;overflow-wrap:anywhere}
+.os-stat-card>small{color:#8494a9;font-size:9px}
+.os-stat-foot{height:3px;background:#283548;border-radius:5px;margin-top:13px;overflow:hidden}
+.os-stat-foot span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#7688ff,#a6b1ff)}
+.os-stat-foot.cyan span{background:linear-gradient(90deg,#24a8b0,#61e1d5)}.os-stat-foot.green span{background:linear-gradient(90deg,#1caa7d,#70e0b3)}.os-stat-foot.amber span{background:linear-gradient(90deg,#bd8237,#f4c477)}
+.os-main-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:13px;margin-top:14px}
+.os-surface{min-width:0;padding:18px;border:1px solid #26364a;border-radius:16px;background:linear-gradient(145deg,#121e2d,#0d1724);box-shadow:0 10px 28px #0002}
+.os-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.os-panel-heading h3{font-size:14px;color:#f2f6fb;margin:4px 0}
+.os-panel-heading p{font-size:10px;color:#8fa0b5;margin:0}
+.os-panel-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:10px;background:#1b3540;color:#71d9d1;font-size:16px}
+.os-revenue-total{display:flex;align-items:baseline;gap:10px;margin:17px 0 4px}
+.os-revenue-total strong{font-size:24px;color:#f7fafc;letter-spacing:-.7px}
+.os-revenue-total span{font-size:9px;color:#8fa0b5}
+.os-chart{height:156px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;align-items:end;padding:10px 4px 0;border-bottom:1px solid #2a394c}
+.os-chart-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.os-chart-value{font-size:8px;color:#8ca4b8;white-space:nowrap;min-height:10px}
+.os-chart-track{height:112px;width:min(32px,75%);display:flex;align-items:flex-end;background:#1b293a;border-radius:7px 7px 3px 3px;overflow:hidden}
+.os-chart-bar{width:100%;min-height:3px;border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#68d9ce,#277f8a);box-shadow:0 0 14px #2cb8b044}
+.os-chart-col small{font-size:9px;color:#91a1b5}
+.os-chart-legend{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:#91a1b5;font-size:9px}
+.os-chart-legend span:first-child{display:flex;align-items:center;gap:6px}.os-chart-legend i{width:7px;height:7px;border-radius:50%;background:#52c9be}
+.os-chart-legend b{color:#e7edf4}
+.os-finance{display:flex;flex-direction:column}
+.os-finance .os-panel-heading{margin-bottom:16px}
+.os-finance-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #263447;color:#a8b6c8;font-size:10px}
+.os-finance-row b{color:#eef3f8;font-size:11px}
+.os-finance-row>span{display:flex;align-items:center;gap:8px}
+.os-dot{width:7px;height:7px;border-radius:50%;display:inline-block}.os-dot.green{background:#4fd3a1}.os-dot.amber{background:#f3be6d}.os-dot.red{background:#ed7d8b}
+.os-finance-balance{margin:15px 0 12px;padding:12px;border-radius:11px;background:#172b32;border:1px solid #25484b}
+.os-finance-balance small{display:block;color:#92b8b5;font-size:9px}.os-finance-balance strong{display:block;color:#85e0cb;font-size:20px;margin-top:3px}
+.os-dashboard .os-outline-btn{background:#1a2c3b;border:1px solid #334b5b;color:#c4d8df;box-shadow:none;border-radius:9px;font-size:10px}
+.os-lower-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:13px;margin-top:14px}
+.os-recent .os-panel-heading,.os-actions .os-panel-heading{margin-bottom:13px}
+.os-recent-list{display:flex;flex-direction:column}
+.os-student-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #253448}
+.os-student-row:last-child{border-bottom:0}
+.os-student-avatar{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:11px;background:linear-gradient(145deg,#25414a,#1c3540);color:#9ce4d7;font-size:13px;font-weight:900}
+.os-student-info{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.os-student-info b{font-size:10px;color:#eaf0f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.os-student-info small{font-size:9px;color:#8193a9}
+.os-status{font-size:8px;color:#f0bd79;background:#453622;padding:4px 8px;border-radius:20px}
+.os-status.active{color:#7cdeb6;background:#173c34}
+.os-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.os-action-grid button{display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:8px;text-align:left;padding:10px;border-radius:11px;border:1px solid #2a3b4e;background:#142232;color:#eaf2f6;transition:.18s}
+.os-action-grid button:hover{border-color:#4c9b9a;transform:translateY(-2px);background:#192d3c}
+.os-action-grid button>span{grid-row:1/3;width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#1d3c43;color:#7de0d3;font-size:14px}
+.os-action-grid button b{font-size:9px}.os-action-grid button small{font-size:8px;color:#8499ad}
+.os-empty{padding:25px 10px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:7px;color:#91a2b5}
+.os-empty>span{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1b3540;color:#81dfd3;font-size:20px}
+.os-empty b{color:#e8f0f5;font-size:11px}.os-empty p{margin:0 0 5px;font-size:9px}
+.os-dashboard .notice,.os-dashboard .panel{color:inherit}
+@media(max-width:1050px){.os-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.os-main-grid{grid-template-columns:1fr}.os-lower-grid{grid-template-columns:1fr}}
+@media(max-width:720px){
+ .os-dashboard{padding-top:0}
+ .os-dashboard .os-heading{align-items:flex-start;flex-direction:column;margin-bottom:14px}
+ .os-dashboard .os-heading h1{font-size:22px}
+ .os-heading-actions{width:100%;justify-content:space-between}
+ .os-welcome{min-height:130px;padding:18px 16px}
+ .os-welcome h2{font-size:18px;max-width:250px}
+ .os-welcome p{font-size:10px;max-width:260px}
+ .os-welcome-mark{width:72px;height:65px;flex:none}.os-welcome-mark span{font-size:23px}
+ .os-stat-grid{gap:8px}.os-stat-card{padding:12px 11px;min-height:111px}
+ .os-stat-card>strong{font-size:20px}.os-stat-top{font-size:9px}.os-stat-icon{width:25px;height:25px}
+ .os-surface{padding:14px;border-radius:14px}
+ .os-chart{gap:5px;height:142px}.os-chart-track{height:100px;width:min(27px,80%)}
+ .os-chart-value{font-size:7px}.os-chart-legend{font-size:8px}
+ .os-action-grid{gap:7px}.os-action-grid button{padding:9px 7px;grid-template-columns:27px minmax(0,1fr);column-gap:6px}
+ .os-action-grid button>span{width:26px;height:26px}
+}
+@media(prefers-reduced-motion:reduce){.os-action-grid button{transition:none}}
+
 </style><div class="receipt"><div class="head"><h2>${safe(institute)}</h2><h3>পেমেন্ট রসিদ</h3></div><div class="row"><span>শিক্ষার্থী</span><b>${safe(fee.student)}</b></div><div class="row"><span>ফি মাস</span><b>${safe(fee.month)}</b></div><div class="row"><span>তারিখ</span><b>${safe(p.date)}</b></div><div class="row"><span>রসিদ নম্বর</span><b>${safe(p.receipt||"—")}</b></div><div class="row"><span>পেমেন্ট মাধ্যম</span><b>${safe(p.method)}</b></div><div class="row total"><span>এই পেমেন্ট</span><b>৳${money(p.amount)}</b></div><div class="row"><span>এ পর্যন্ত মোট জমা</span><b>৳${money(paidBefore)}</b></div><div class="row"><span>বর্তমান বকেয়া</span><b>৳${money(Math.max(0,Number(fee.amount||0)-paidBefore))}</b></div><div class="foot">ধন্যবাদ। রসিদটি সংরক্ষণ করুন।<br><button onclick="window.print()">Print</button></div></div></html>`);
  w.document.close();
 }
