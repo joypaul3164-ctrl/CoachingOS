@@ -667,6 +667,173 @@ th{background:#eff8f7;color:#52717c}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+
+/* ===== CoachingOS V63-inspired premium dark dashboard ===== */
+:root{
+ --bg:#070b14;--card:#101827;--ink:#edf3ff;--muted:#93a1b8;--line:#243247;
+ --navy:#080e1b;--navy2:#101d31;--blue:#7887ff;--cyan:#4de0d1;
+ --green:#42d6a0;--red:#ff718b;--amber:#f5bd68;
+ --shadow:0 18px 48px rgba(0,0,0,.28);
+}
+html,body{background:#070b14;color:#edf3ff}
+body{
+ background:
+ radial-gradient(ellipse at 78% -8%,rgba(72,104,188,.20),transparent 35%),
+ radial-gradient(ellipse at 5% 45%,rgba(27,191,178,.10),transparent 34%),
+ linear-gradient(145deg,#070b14,#0a1220 55%,#08101b);
+ color:#edf3ff;
+}
+#appView{background:transparent}
+.sidebar{
+ background:linear-gradient(180deg,#070d18 0%,#0b1728 58%,#0b2630 100%);
+ border-right:1px solid rgba(132,169,203,.16);
+ box-shadow:14px 0 44px rgba(0,0,0,.30);
+}
+.sidebar:after{background:radial-gradient(ellipse at 20% 100%,rgba(37,213,197,.14),transparent 72%)}
+.sidebar .brand b{color:#f5f8ff}
+.sidebar .brand small{color:#8da5bb}
+.sidebar .logo,.login .logo{
+ background:linear-gradient(135deg,#647bff,#16b9b5);
+ border:1px solid rgba(180,245,239,.22);
+ box-shadow:0 8px 26px rgba(43,176,196,.22);
+}
+.nav-label{color:#7295a9}
+.nav button{color:#aebed0;border:1px solid transparent;border-radius:12px}
+.nav button:hover{background:rgba(115,178,197,.10);border-color:rgba(124,207,215,.12);color:#fff}
+.nav button.active{
+ color:#fff;background:linear-gradient(100deg,rgba(22,169,168,.30),rgba(91,116,255,.17));
+ border-color:rgba(82,222,210,.24);
+ box-shadow:inset 3px 0 0 #4de0d1,0 8px 22px rgba(0,0,0,.14);
+}
+.side-foot{border-color:rgba(150,195,211,.16);background:rgba(255,255,255,.035);color:#9bb4c4}
+.main{background:transparent}
+.topbar{
+ background:rgba(8,15,27,.90);color:#edf3ff;
+ border-bottom:1px solid rgba(145,177,204,.14);
+ box-shadow:0 8px 28px rgba(0,0,0,.18);
+ backdrop-filter:blur(18px);
+}
+.crumb{color:#f2f6ff}
+.topbar .btn.ghost{background:#182438;color:#c5d5e7}
+.topbar .btn.secondary{background:#173c4a;color:#75e6dc;border:1px solid #245765}
+.topbar select{background:#111f31;color:#eaf5ff;border:1px solid #2b4358}
+.topbar .pill{background:rgba(52,213,195,.12);color:#67e6d9;border:1px solid rgba(52,213,195,.20)}
+.avatar{background:linear-gradient(135deg,#5c7cff,#1cb9ae);color:#fff;box-shadow:0 5px 18px #0005}
+.content{padding:28px 30px 46px;max-width:1680px}
+.welcome h1{color:#f2f6ff;letter-spacing:-.55px}
+.welcome .muted,.muted{color:#91a2b9}
+.visual-hero{
+ position:relative;overflow:hidden;
+ background:linear-gradient(112deg,#101c31 0%,#12364a 56%,#126b6b 100%);
+ border:1px solid rgba(117,221,211,.22);border-radius:22px;
+ box-shadow:0 20px 54px rgba(0,0,0,.24);padding:27px 30px;
+}
+.visual-hero:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 82% 25%,rgba(95,238,222,.20),transparent 25%),
+ linear-gradient(120deg,transparent 42%,rgba(255,255,255,.035) 42.2%,transparent 43%);
+}
+.visual-hero-copy,.visual-hero-art{position:relative;z-index:1}
+.visual-hero .eyebrow{color:#6ce3d7;letter-spacing:2px;font-weight:850}
+.visual-hero h2{color:#f4fbff;max-width:720px}
+.visual-hero p{color:#b0c8d6}
+.visual-hero .tag{background:rgba(70,225,205,.13);border:1px solid rgba(70,225,205,.24);color:#8af0df}
+.visual-mini-grid{gap:12px;margin:14px 0 22px}
+.visual-mini{
+ background:linear-gradient(145deg,rgba(19,33,51,.94),rgba(12,26,40,.96));
+ border:1px solid #243b50;border-radius:16px;color:#eaf4ff;
+ box-shadow:0 12px 28px rgba(0,0,0,.16);
+}
+.visual-mini b{color:#eaf4ff}
+.visual-mini small{color:#91a8bb}
+.visual-mini-icon{background:rgba(62,215,199,.12)!important;color:#62e6d8!important}
+.stat,.panel,.form-card{
+ color:#edf3ff;background:linear-gradient(145deg,rgba(19,31,48,.97),rgba(12,23,37,.98));
+ border:1px solid #26384d;border-radius:18px;
+ box-shadow:0 14px 36px rgba(0,0,0,.20);
+ transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.stat:hover,.panel:hover,.form-card:hover{
+ border-color:#3c6875;box-shadow:0 18px 42px rgba(0,0,0,.28);transform:translateY(-2px);
+}
+.stat{padding:19px;min-height:124px}
+.stat .label,.stat .sub{color:#93a8bd}
+.stat .num{color:#f5f8ff;font-size:29px;letter-spacing:-.8px}
+.bubble{background:rgba(72,215,201,.12)!important;color:#69e8db!important;border:1px solid rgba(72,215,201,.18);border-radius:13px}
+.section-row{gap:16px;margin-top:17px}
+.panel{padding:19px}
+.panel h3{color:#eff6ff}
+.panel-head{margin-bottom:15px}
+.quick button{
+ background:linear-gradient(145deg,#15263a,#101f31);border:1px solid #2a4054;
+ color:#d7e7f4;border-radius:13px;transition:all .18s ease;
+}
+.quick button:hover{background:#193448;border-color:#3b8a8b;transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.2)}
+.quick span{color:#65e3d7}
+.table-wrap{border:1px solid #293d51;border-radius:12px}
+table{color:#dce9f4}
+th{background:#14263a;color:#91adbf;border-bottom:1px solid #2a4053}
+td{color:#d4e2ed;border-bottom:1px solid #203448}
+tbody tr:hover{background:#172b3d}
+.tag{background:rgba(82,135,255,.14);color:#a9bcff}
+.tag.green{background:rgba(48,207,151,.13);color:#70e4b8}
+.tag.red{background:rgba(255,103,131,.13);color:#ff9bad}
+.tag.amber{background:rgba(245,189,104,.13);color:#ffd18b}
+.field label{color:#a9bdd0}
+.field input,.field select,.field textarea,.toolbar input,.toolbar select{
+ background:#0b1726;color:#eaf4ff;border:1px solid #2a4054;border-radius:11px;
+}
+.field input::placeholder,.toolbar input::placeholder{color:#70899e}
+.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{
+ background:#0d1d2d;border-color:#4bcfc6;box-shadow:0 0 0 3px rgba(75,207,198,.13);
+}
+.btn{
+ background:linear-gradient(115deg,#168e9a,#18b7a8);color:#fff;border-radius:11px;
+ box-shadow:0 6px 16px rgba(16,174,166,.16);
+}
+.btn:hover{filter:brightness(1.08);box-shadow:0 9px 22px rgba(16,174,166,.23)}
+.btn.secondary{background:#173b4a;color:#77e4d9;border:1px solid #285969;box-shadow:none}
+.btn.ghost{background:#1a2a3d;color:#c5d5e3;box-shadow:none}
+.btn.danger{background:#402331;color:#ff9cab;box-shadow:none}
+.btn.good{background:#123b35;color:#77e7b8;box-shadow:none}
+.notice{background:#302819;color:#f2d49b;border:1px solid #59462a}
+.notice.ok{background:#12352f;color:#8ce8c3;border-color:#245a4a}
+.empty,.visual-empty{color:#91a8bb}
+.modal-back{background:rgba(1,6,14,.78);backdrop-filter:blur(7px)}
+.modal{background:#101c2c;color:#edf3ff;border:1px solid #2b4357}
+.modal h3{color:#f4f8ff}
+.toast{background:#15283b;color:#effaff;border:1px solid #315065}
+.login{
+ background:radial-gradient(circle at 15% 15%,rgba(34,171,181,.25),transparent 30%),
+ linear-gradient(135deg,#070d18,#10243a 58%,#0d4b50);
+}
+.login-card{background:rgba(15,27,43,.97);color:#edf3ff;border:1px solid #2b4358;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.login h1{color:#f2f7ff}
+.login .muted,.login .hint{color:#9cb1c3}
+.login .field label{color:#b4c7d7}
+.login .field input{background:#0a1726;color:#edf7ff;border-color:#2b4358}
+.login-status.info{background:#142d43;color:#a9d8ff;border-color:#28516e}
+.login-status.error{background:#3a202b;color:#ffb2bf;border-color:#68404c}
+.login-status.success{background:#12382f;color:#8ce8c3;border-color:#285d4b}
+.platform-hero{background:linear-gradient(120deg,#101d32,#17415a 62%,#11716e);border:1px solid #315a69}
+@media(max-width:1050px){.content{padding:21px 20px 36px}}
+@media(max-width:720px){
+ .topbar{background:rgba(8,15,27,.97);padding:0 13px}
+ .content{padding:16px 12px 30px}
+ .visual-hero{padding:20px 18px;border-radius:18px}
+ .visual-hero-art{opacity:.72;max-width:118px}
+ .visual-mini-grid{gap:9px}
+ .visual-mini{padding:12px}
+ .stat{min-height:108px;padding:13px}
+ .stat .num{font-size:23px}
+ .panel{padding:15px;border-radius:15px}
+ .sidebar{box-shadow:18px 0 55px rgba(0,0,0,.42)}
+}
+@media(prefers-reduced-motion:reduce){
+ .stat,.panel,.form-card,.quick button,.nav button{transition:none!important}
+}
+
 </style>
 
 <meta name="apple-mobile-web-app-capable" content="yes">
