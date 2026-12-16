@@ -887,6 +887,13 @@ tbody tr:hover{background:#172b3d}
   </nav>
   <div class="side-foot">CoachingOS Cloud Edition<br>Secure data access is enforced by Supabase RLS.</div>
  </aside>
+ <nav class="ios-dock" id="iosDock" aria-label="Primary navigation">
+  <button data-dock-page="dashboard" class="active" onclick="go('dashboard')" aria-label="Dashboard"><span class="dock-ico">⌂</span><span class="dock-label" data-en="Home" data-bn="হোম">Home</span></button>
+  <button data-dock-page="students" onclick="go('students')" aria-label="Students"><span class="dock-ico">♙</span><span class="dock-label" data-en="Students" data-bn="শিক্ষার্থী">Students</span></button>
+  <button data-dock-page="routine" onclick="go('routine')" aria-label="Classes"><span class="dock-ico">▦</span><span class="dock-label" data-en="Classes" data-bn="ক্লাস">Classes</span></button>
+  <button data-dock-page="fees" onclick="go('fees')" aria-label="Fees"><span class="dock-ico">৳</span><span class="dock-label" data-en="Fees" data-bn="ফি">Fees</span></button>
+  <button data-dock-page="settings" onclick="go('settings')" aria-label="More"><span class="dock-ico">⋯</span><span class="dock-label" data-en="More" data-bn="আরও">More</span></button>
+ </nav>
  <main class="main">
   <header class="topbar">
    <div style="display:flex;align-items:center;gap:10px"><button class="btn ghost mobile-menu" onclick="$('sidebar').classList.toggle('open')">☰</button><div class="crumb" id="pageTitle">Dashboard</div></div>
@@ -1469,6 +1476,9 @@ function go(page){
  $("sidebar").classList.remove("open");
  document.querySelectorAll("#nav button").forEach(b=>{
   b.classList.toggle("active",b.dataset.page===page);
+ });
+ document.querySelectorAll("#iosDock button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.dockPage===page);
  });
  render();
 }
@@ -2324,6 +2334,46 @@ body{font-family:Arial,sans-serif;padding:32px;color:#172033}
  .os-action-grid button>span{width:26px;height:26px}
 }
 @media(prefers-reduced-motion:reduce){.os-action-grid button{transition:none}}
+
+
+/* ===== Responsive sidebar + expanding iOS glass dock ===== */
+@media(min-width:721px){
+ .sidebar{width:82px;padding:18px 10px;transition:width .24s ease,box-shadow .24s ease}
+ .sidebar:hover,.sidebar:focus-within{width:255px}
+ .sidebar .brand{display:flex;align-items:center;gap:10px;padding:3px 8px 22px;white-space:nowrap}
+ .sidebar .brand>div:last-child,.sidebar .nav-label,.sidebar .nav button span:not(.ico),.sidebar .side-foot{opacity:0;visibility:hidden;transition:opacity .15s ease}
+ .sidebar:hover .brand>div:last-child,.sidebar:focus-within .brand>div:last-child,
+ .sidebar:hover .nav-label,.sidebar:focus-within .nav-label,
+ .sidebar:hover .nav button span:not(.ico),.sidebar:focus-within .nav button span:not(.ico),
+ .sidebar:hover .side-foot,.sidebar:focus-within .side-foot{opacity:1;visibility:visible}
+ .sidebar .nav button{justify-content:center;padding:11px 8px}
+ .sidebar .nav button .ico{width:24px;font-size:18px}
+ .sidebar:hover .nav button,.sidebar:focus-within .nav button{justify-content:flex-start;padding:10px 12px}
+ .sidebar:hover .nav button .ico,.sidebar:focus-within .nav button .ico{width:20px}
+ .main{margin-left:82px;transition:margin-left .24s ease}
+ .ios-dock{display:none!important}
+}
+.ios-dock{display:none}
+@media(max-width:720px){
+ .ios-dock{
+  position:fixed;z-index:30;left:50%;bottom:calc(13px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  width:min(92vw,440px);min-height:66px;padding:7px 9px;display:flex;align-items:center;justify-content:space-around;gap:4px;
+  border:1px solid rgba(255,255,255,.22);border-radius:28px;
+  background:rgba(20,23,34,.72);backdrop-filter:blur(24px) saturate(165%);-webkit-backdrop-filter:blur(24px) saturate(165%);
+  box-shadow:0 12px 38px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)
+ }
+ .ios-dock button{
+  min-width:0;flex:1;height:50px;padding:0 9px;border:0;border-radius:24px;background:transparent;color:#dce2ec;
+  display:flex;align-items:center;justify-content:center;gap:7px;transition:flex .22s ease,background .22s ease,color .22s ease;
+ }
+ .ios-dock .dock-ico{font-size:20px;line-height:1;flex:none}
+ .ios-dock .dock-label{display:none;font-size:11px;font-weight:800;white-space:nowrap}
+ .ios-dock button.active{flex:1.65;background:rgba(255,255,255,.94);color:#141923;box-shadow:0 3px 12px #0003}
+ .ios-dock button.active .dock-label{display:inline}
+ .content{padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){.ios-dock button,.sidebar,.main{transition:none}}
 
 </style><div class="receipt"><div class="head"><h2>${safe(institute)}</h2><h3>পেমেন্ট রসিদ</h3></div><div class="row"><span>শিক্ষার্থী</span><b>${safe(fee.student)}</b></div><div class="row"><span>ফি মাস</span><b>${safe(fee.month)}</b></div><div class="row"><span>তারিখ</span><b>${safe(p.date)}</b></div><div class="row"><span>রসিদ নম্বর</span><b>${safe(p.receipt||"—")}</b></div><div class="row"><span>পেমেন্ট মাধ্যম</span><b>${safe(p.method)}</b></div><div class="row total"><span>এই পেমেন্ট</span><b>৳${money(p.amount)}</b></div><div class="row"><span>এ পর্যন্ত মোট জমা</span><b>৳${money(paidBefore)}</b></div><div class="row"><span>বর্তমান বকেয়া</span><b>৳${money(Math.max(0,Number(fee.amount||0)-paidBefore))}</b></div><div class="foot">ধন্যবাদ। রসিদটি সংরক্ষণ করুন।<br><button onclick="window.print()">Print</button></div></div></html>`);
  w.document.close();
